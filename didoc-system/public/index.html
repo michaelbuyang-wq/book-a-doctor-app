@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Didoc - Masuk ke Platform Layanan Kesehatan Digital</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-body">
+
+  <div class="login-shell">
+    <!-- Panel Kiri: Visual Branding & Info 3 Peran -->
+    <div class="login-hero">
+      <div class="logo-badge">
+        <div class="logo-icon">+</div>
+        <span>Didoc</span>
+      </div>
+
+      <div class="hero-content">
+        <h2>Layanan Janji Temu Dokter Terintegrasi & Real-Time.</h2>
+        <p>Satu pintu masuk cerdas untuk menghubungkan pasien, dokter spesialis, dan administrator rumah sakit tanpa antrean panjang.</p>
+
+        <div class="role-pills">
+          <div class="role-pill">
+            <div class="role-pill-icon">🩺</div>
+            <div>
+              <h4>Portal Pasien</h4>
+              <p>Booking jadwal dokter, pantau nomor antrean & estimasi waktu tunggu.</p>
+            </div>
+          </div>
+          <div class="role-pill">
+            <div class="role-pill-icon">👨‍⚕️</div>
+            <div>
+              <h4>Ruang Praktik Dokter</h4>
+              <p>Kelola jam praktik, panggil antrean pasien & catat rekam medis.</p>
+            </div>
+          </div>
+          <div class="role-pill">
+            <div class="role-pill-icon">🛡️</div>
+            <div>
+              <h4>Konsol Administrator</h4>
+              <p>Verifikasi registrasi dokter & kendali operasional rumah sakit.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-footer">
+        &copy; 2026 Didoc Healthcare System &bull; Keamanan Data Terenkripsi
+      </div>
+    </div>
+
+    <!-- Panel Kanan: Satu Halaman Login & Registrasi -->
+    <div class="login-form-panel">
+      <div class="mobile-brand">+ Didoc</div>
+
+      <div class="auth-header">
+        <h3 id="authTitle">Selamat Datang Kembali</h3>
+        <p id="authSubtitle">Masuk dengan akun Anda — sistem akan mengarahkan ke dashboard sesuai peran Anda.</p>
+      </div>
+
+      <div id="alertBox" class="alert"></div>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Masuk (Login)</button>
+        <button type="button" class="auth-tab" id="tabRegister" onclick="switchAuthTab('register')">Daftar Akun Baru</button>
+      </div>
+
+      <!-- FORM LOGIN TUNGGAL -->
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginEmail">Alamat Email</label>
+          <input type="email" id="loginEmail" required placeholder="nama@email.com">
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Kata Sandi (Password)</label>
+          <input type="password" id="loginPassword" required placeholder="••••••••">
+        </div>
+        <button type="submit" class="btn btn-block">Masuk ke Dashboard &rarr;</button>
+
+        <!-- Tombol Isi Otomatis Akun Demo untuk Uji Coba -->
+        <div class="quick-demo">
+          <span>Uji Coba Cepat (Klik untuk isi otomatis):</span>
+          <div class="demo-btns">
+            <button type="button" class="demo-chip" onclick="fillDemo('pasien@didoc.com')">👤 Pasien</button>
+            <button type="button" class="demo-chip" onclick="fillDemo('andi@didoc.com')">🩺 Dokter</button>
+            <button type="button" class="demo-chip" onclick="fillDemo('admin@didoc.com')">🛡️ Admin</button>
+          </div>
+        </div>
+      </form>
+
+      <!-- FORM REGISTRASI -->
+      <form id="registerForm" style="display:none;">
+        <div class="form-group">
+          <label for="regRole">Daftar Sebagai</label>
+          <select id="regRole" onchange="toggleDoctorFields()">
+            <option value="patient">Pasien</option>
+            <option value="doctor">Dokter (Memerlukan Verifikasi Admin)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="regName">Nama Lengkap & Gelar</label>
+          <input type="text" id="regName" required placeholder="Contoh: Rina / dr. Budi, Sp.PD">
+        </div>
+        <div class="form-group">
+          <label for="regEmail">Email</label>
+          <input type="email" id="regEmail" required placeholder="email@contoh.com">
+        </div>
+        <div class="form-group">
+          <label for="regPhone">Nomor WhatsApp / Telepon</label>
+          <input type="tel" id="regPhone" required placeholder="0812xxxxxxxx">
+        </div>
+        <div class="form-group">
+          <label for="regPassword">Password</label>
+          <input type="password" id="regPassword" required placeholder="Minimal 6 karakter">
+        </div>
+
+        <div id="doctorOnlyFields" style="display:none;">
+          <div class="form-group">
+            <label for="regSpec">Spesialisasi Dokter</label>
+            <input type="text" id="regSpec" placeholder="Contoh: Penyakit Dalam / Anak">
+          </div>
+          <div class="form-group">
+            <label for="regDays">Hari Praktik</label>
+            <input type="text" id="regDays" value="Senin - Jumat">
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-block">Buat Akun Sekarang</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
